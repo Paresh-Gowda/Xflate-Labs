@@ -1,4 +1,5 @@
 import { fuelAnalytics } from "./fuelAnalytics";
+import { electronicsAnalytics } from "./electronicsAnalytics";
 export const subcategoryAnalytics = {
   vegetables: {
     name: "Vegetables",
@@ -465,4 +466,5 @@ export const subcategoryAnalytics = {
     },
   },
   ...fuelAnalytics,
+  ...electronicsAnalytics,
 };
