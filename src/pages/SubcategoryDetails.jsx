@@ -201,9 +201,10 @@ function SubcategoryDetails() {
 
         <div className="chart-footnote">
           <Info size={15} />
+
           <span>
-            Year-on-year inflation. Negative values indicate prices below the
-            corresponding period last year.
+            {analytics.chart.footnote ??
+              "Year-on-year inflation. Negative values indicate prices below the corresponding period last year."}
           </span>
         </div>
       </section>
@@ -212,26 +213,38 @@ function SubcategoryDetails() {
       <section className="panel analytics-comparison">
         <div className="analytics-section-heading">
           <div>
-            <span className="eyebrow">PERIOD COMPARISON</span>
-            <h2>Inflation comparison</h2>
-            <p>Compare the latest two reporting periods.</p>
+            <span className="eyebrow">COMPARATIVE ANALYSIS</span>
+
+            <h2>{analytics.comparisonTitle ?? "Inflation Comparison"}</h2>
+
+            <p>
+              {analytics.comparisonDescription ??
+                "Compare the latest two reporting periods."}
+            </p>
           </div>
         </div>
 
         <div className="comparison-table">
           <div className="comparison-row comparison-head">
-            <span>Period</span>
-            <span>{analytics.comparisonLabel ?? "Food inflation"}</span>
-            <span>Headline CPI</span>
+            <span>{analytics.comparisonFirstLabel ?? "Period"}</span>
+
+            <span>{analytics.comparisonLabel ?? "Food Inflation"}</span>
+
+            <span>{analytics.comparisonSecondLabel ?? "Headline CPI"}</span>
           </div>
 
           {analytics.comparison.map((item) => (
             <div className="comparison-row" key={item.name}>
               <strong>{item.name}</strong>
+
               <span>
-                {(item.itemInflation ?? item.foodInflation).toFixed(2)}%
+                {item.firstValue ??
+                  `${(item.itemInflation ?? item.foodInflation).toFixed(2)}%`}
               </span>
-              <span>{item.headlineCpi.toFixed(2)}%</span>
+
+              <span>
+                {item.secondValue ?? `${item.headlineCpi.toFixed(2)}%`}
+              </span>
             </div>
           ))}
         </div>
