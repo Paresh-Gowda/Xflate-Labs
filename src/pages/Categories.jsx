@@ -8,7 +8,6 @@ import {
   Laptop,
   House,
   HeartPulse,
-  Shirt,
   Package,
   Layers3,
   X,
@@ -16,7 +15,12 @@ import {
 } from "lucide-react";
 
 import SectionHeading from "../components/common/SectionHeading";
-import { categories } from "../data/categoryData";
+
+import {
+  categories,
+  categorySnapshot,
+} from "../data/categoryData";
+
 import "../styles/Categories.css";
 
 const categoryIcons = [
@@ -25,7 +29,6 @@ const categoryIcons = [
   Laptop,
   House,
   HeartPulse,
-  Shirt,
 ];
 
 function Categories() {
@@ -46,25 +49,23 @@ function Categories() {
     0
   );
 
-  const averageInflation = categories.length
-    ? (
-        categories.reduce(
-          (total, category) =>
-            total + (parseFloat(category.value) || 0),
-          0
-        ) / categories.length
-      ).toFixed(1)
-    : "0.0";
-
   return (
     <main className="page categories-page">
+
+      {/* PAGE HEADER */}
+
       <header className="page-header categories-header">
         <div>
-          <span className="eyebrow">PRICE INTELLIGENCE</span>
+          <span className="eyebrow">
+            PRICE INTELLIGENCE
+          </span>
+
           <h1>Category Analysis</h1>
+
           <p>
-            Understand price movements across everyday spending categories.
-            Explore the factors shaping your cost of living.
+            Understand price movements across everyday spending
+            categories. Explore the factors shaping your cost
+            of living through officially reported economic indicators.
           </p>
         </div>
 
@@ -73,14 +74,21 @@ function Categories() {
         </div>
       </header>
 
+      {/* CATEGORY OVERVIEW */}
+
       <section className="category-overview">
+
         <article className="category-stat-card">
           <div className="category-stat-icon blue">
             <Layers3 size={19} />
           </div>
+
           <div>
             <span>Total Categories</span>
-            <strong>{categories.length.toString().padStart(2, "0")}</strong>
+
+            <strong>
+              {categories.length.toString().padStart(2, "0")}
+            </strong>
           </div>
         </article>
 
@@ -88,6 +96,7 @@ function Categories() {
           <div className="category-stat-icon violet">
             <Package size={19} />
           </div>
+
           <div>
             <span>Subcategories</span>
             <strong>{totalSubcategories}</strong>
@@ -98,34 +107,55 @@ function Categories() {
           <div className="category-stat-icon green">
             <ArrowUpRight size={19} />
           </div>
+
           <div>
-            <span>Average Category Rate</span>
-            <strong>{averageInflation}%</strong>
+            <span>
+              India CPI — {categorySnapshot.period}
+            </span>
+
+            <strong>
+              {categorySnapshot.headlineInflation}
+            </strong>
+
+            <span>{categorySnapshot.status} data</span>
           </div>
         </article>
+
       </section>
 
+      {/* MAIN CATEGORY PANEL */}
+
       <section className="panel categories-panel">
+
         <div className="categories-panel-heading">
+
           <SectionHeading
             title="Explore Categories"
-            description="Select a category to explore its subcategories and price information."
+            description={`Explore category indicators based on ${categorySnapshot.period} provisional CPI data.`}
           />
 
           <span className="category-count">
             {filteredCategories.length}{" "}
-            {filteredCategories.length === 1 ? "category" : "categories"}
+            {filteredCategories.length === 1
+              ? "category"
+              : "categories"}
           </span>
+
         </div>
 
+        {/* SEARCH TOOLBAR */}
+
         <div className="category-toolbar">
+
           <div className="search-box category-search">
             <Search size={19} />
 
             <input
               type="text"
               value={search}
-              onChange={(event) => setSearch(event.target.value)}
+              onChange={(event) =>
+                setSearch(event.target.value)
+              }
               placeholder="Search categories..."
               aria-label="Search categories"
             />
@@ -146,16 +176,22 @@ function Categories() {
             <SlidersHorizontal size={15} />
             <span>Browse all categories</span>
           </div>
+
         </div>
 
+        {/* CATEGORY LIST */}
+
         <div className="category-list">
+
           {filteredCategories.map((category) => {
             const originalIndex = categories.findIndex(
               (item) => item.id === category.id
             );
 
             const Icon =
-              categoryIcons[originalIndex % categoryIcons.length];
+              categoryIcons[
+                originalIndex % categoryIcons.length
+              ];
 
             return (
               <Link
@@ -163,7 +199,9 @@ function Categories() {
                 to={`/categories/${category.id}`}
                 className="category-row category-clickable"
               >
+
                 <div className="category-row-left">
+
                   <div className="category-number">
                     {String(originalIndex + 1).padStart(2, "0")}
                   </div>
@@ -174,33 +212,46 @@ function Categories() {
 
                   <div className="category-info">
                     <strong>{category.name}</strong>
+
                     <span>
                       {category.subcategories.length} subcategories
                     </span>
                   </div>
+
                 </div>
 
                 <div className="category-row-right">
-                  <div className="category-value">
+
+                  <div
+                    className="category-value"
+                    title={category.scope}
+                  >
                     <strong>{category.value}</strong>
-                    <span>Inflation</span>
+
+                    <span>{category.indicator}</span>
                   </div>
 
                   <div className="category-arrow">
                     <ArrowUpRight size={19} />
                   </div>
+
                 </div>
+
               </Link>
             );
           })}
 
+          {/* EMPTY SEARCH STATE */}
+
           {filteredCategories.length === 0 && (
             <div className="category-empty-state">
+
               <div className="category-empty-icon">
                 <Search size={23} />
               </div>
 
               <h3>No categories found</h3>
+
               <p>
                 We couldn't find a category matching "{search}".
                 Try another search term.
@@ -212,16 +263,50 @@ function Categories() {
               >
                 Clear search
               </button>
+
             </div>
           )}
+
         </div>
+
+        {/* CATEGORY FOOTER */}
 
         {filteredCategories.length > 0 && (
           <div className="categories-panel-footer">
-            Showing {filteredCategories.length} of {categories.length} categories
+            Showing {filteredCategories.length} of{" "}
+            {categories.length} categories
           </div>
         )}
+
+        {/* DATA TRANSPARENCY */}
+
+        <div className="info-callout">
+
+          <div>
+            <strong>Official economic indicators</strong>
+
+            <p>
+              The statistics shown represent selected CPI
+              indicators for {categorySnapshot.period}.
+              Individual indicators may cover narrower groups
+              than the categories displayed.
+            </p>
+
+            <a
+              href={categorySnapshot.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="source-link"
+            >
+              View official MoSPI release
+              <ArrowUpRight size={14} />
+            </a>
+          </div>
+
+        </div>
+
       </section>
+
     </main>
   );
 }

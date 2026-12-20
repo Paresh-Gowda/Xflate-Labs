@@ -1,10 +1,23 @@
+export const categorySnapshot = {
+  period: "November 2026",
+  headlineInflation: "6.17%",
+  status: "Provisional",
+  published: "14 December 2026",
+  source: "MoSPI — Government of India",
+  url: "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2349348&lang=1&reg=6",
+};
+
 export const categories = [
   {
     id: "food",
     name: "Food & Beverages",
-    value: "5.2%",
-    status: "Increasing",
-    description: "Track price movements in everyday food products.",
+    value: "8.64%",
+    indicator: "Food & Beverages CPI",
+    status: "Provisional",
+    scope:
+      "Represents year-on-year inflation for the official Food and Beverages CPI division.",
+    description:
+      "Track price movements across everyday food products and beverages using official economic indicators.",
     icon: "shopping-basket",
     subcategories: [
       "Vegetables",
@@ -17,9 +30,13 @@ export const categories = [
   {
     id: "fuel",
     name: "Fuel & Energy",
-    value: "3.8%",
-    status: "Moderate",
-    description: "Explore changes in fuel and energy prices.",
+    value: "4.32%",
+    indicator: "Household Energy CPI",
+    status: "Provisional",
+    scope:
+      "Represents the CPI group for electricity, gas and other household fuels. Petrol, diesel and other transport fuels are analysed separately.",
+    description:
+      "Explore changes in fuel prices, electricity costs and household energy expenses.",
     icon: "fuel",
     subcategories: [
       "Petrol",
@@ -32,9 +49,13 @@ export const categories = [
   {
     id: "electronics",
     name: "Electronics",
-    value: "2.1%",
-    status: "Moderate",
-    description: "Explore price movements across electronic products.",
+    value: "8.86%",
+    indicator: "IT & Communication Equipment CPI",
+    status: "Provisional",
+    scope:
+      "Represents information and communication equipment inflation. Household appliances recorded a separate CPI inflation rate of 5.58%.",
+    description:
+      "Analyse price movements across consumer electronics, computing devices and household appliances.",
     icon: "monitor",
     subcategories: [
       "Smartphones",
@@ -47,9 +68,13 @@ export const categories = [
   {
     id: "property",
     name: "Property & Housing",
-    value: "6.4%",
-    status: "Increasing",
-    description: "Explore property, housing and construction costs.",
+    value: "2.51%",
+    indicator: "Housing Rent CPI",
+    status: "Provisional",
+    scope:
+      "Represents inflation in actual housing rental payments, not property purchase prices or land valuations.",
+    description:
+      "Explore residential property, commercial real estate, rental expenses and construction costs.",
     icon: "house",
     subcategories: [
       "Residential Property",
@@ -62,9 +87,13 @@ export const categories = [
   {
     id: "personal-expenses",
     name: "Personal Expenses",
-    value: "4.1%",
-    status: "Stable",
-    description: "Understand changes in everyday personal spending.",
+    value: "2.47–5.98%",
+    indicator: "Selected CPI Rate Range",
+    status: "Provisional",
+    scope:
+      "Represents the range of inflation rates across healthcare, education, clothing, personal care and transportation. It is not an official combined inflation rate.",
+    description:
+      "Understand changes in essential personal expenses and everyday household spending.",
     icon: "wallet",
     subcategories: [
       "Healthcare",
