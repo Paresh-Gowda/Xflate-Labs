@@ -1,3 +1,4 @@
+import { fuelAnalytics } from "./fuelAnalytics";
 export const subcategoryAnalytics = {
   vegetables: {
     name: "Vegetables",
@@ -463,4 +464,5 @@ export const subcategoryAnalytics = {
       url: "https://indiainflation.com/cpi/category/food-and-beverages/food",
     },
   },
+  ...fuelAnalytics,
 };

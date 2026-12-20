@@ -18,15 +18,12 @@ import { subcategoryAnalytics } from "../data/subcategoryAnalytics";
 function SubcategoryDetails() {
   const { categoryId, subcategorySlug } = useParams();
 
-  const category = categories.find(
-    (item) => item.id === categoryId
-  );
+  const category = categories.find((item) => item.id === categoryId);
 
   const subcategory = category?.subcategories.find(
     (item) =>
-      item.toLowerCase()
-        .replace(/\s+/g, "-")
-        .replace(/&/g, "and") === subcategorySlug
+      item.toLowerCase().replace(/\s+/g, "-").replace(/&/g, "and") ===
+      subcategorySlug,
   );
 
   if (!category || !subcategory) {
@@ -49,9 +46,7 @@ function SubcategoryDetails() {
           <span>/</span>
           <Link to="/categories">Categories</Link>
           <span>/</span>
-          <Link to={`/categories/${category.id}`}>
-            {category.name}
-          </Link>
+          <Link to={`/categories/${category.id}`}>{category.name}</Link>
           <span>/</span>
           <strong>{subcategory}</strong>
         </div>
@@ -61,15 +56,12 @@ function SubcategoryDetails() {
             <span className="eyebrow">PRICE INTELLIGENCE</span>
             <h1>{subcategory}</h1>
             <p>
-              Explore economic indicators and price movements
-              for {subcategory.toLowerCase()}.
+              Explore economic indicators and price movements for{" "}
+              {subcategory.toLowerCase()}.
             </p>
           </div>
 
-          <Link
-            to={`/categories/${category.id}`}
-            className="secondary-button"
-          >
+          <Link to={`/categories/${category.id}`} className="secondary-button">
             <ArrowLeft size={16} />
             Back to {category.name}
           </Link>
@@ -80,16 +72,12 @@ function SubcategoryDetails() {
             <Database size={24} />
           </div>
           <h2>Data integration in progress</h2>
-          <p>
-            Verified economic data for this subcategory
-            is being prepared.
-          </p>
+          <p>Verified economic data for this subcategory is being prepared.</p>
           <div className="info-callout">
             <Info size={19} />
             <span>
-              We only display verified statistics.
-              This section will become available once
-              its data source has been integrated.
+              We only display verified statistics. This section will become
+              available once its data source has been integrated.
             </span>
           </div>
         </section>
@@ -99,16 +87,13 @@ function SubcategoryDetails() {
 
   return (
     <div className="page analytics-page">
-
       {/* Breadcrumb */}
       <div className="category-breadcrumb">
         <Link to="/">Dashboard</Link>
         <span>/</span>
         <Link to="/categories">Categories</Link>
         <span>/</span>
-        <Link to={`/categories/${category.id}`}>
-          {category.name}
-        </Link>
+        <Link to={`/categories/${category.id}`}>{category.name}</Link>
         <span>/</span>
         <strong>{subcategory}</strong>
       </div>
@@ -142,10 +127,7 @@ function SubcategoryDetails() {
           </div>
         </div>
 
-        <Link
-          to={`/categories/${category.id}`}
-          className="secondary-button"
-        >
+        <Link to={`/categories/${category.id}`} className="secondary-button">
           <ArrowLeft size={16} />
           Back to {category.name}
         </Link>
@@ -153,7 +135,6 @@ function SubcategoryDetails() {
 
       {/* Metric cards */}
       <section className="analytics-metrics">
-
         {analytics.metrics.map((metric, index) => (
           <div className="analytics-metric-card" key={metric.label}>
             <div className="metric-top">
@@ -175,12 +156,10 @@ function SubcategoryDetails() {
             </div>
           </div>
         ))}
-
       </section>
 
       {/* Main chart */}
       <section className="panel analytics-chart-panel">
-
         <div className="analytics-section-heading">
           <div>
             <span className="eyebrow">MARKET PERFORMANCE</span>
@@ -188,29 +167,23 @@ function SubcategoryDetails() {
             <p>{analytics.chart.description}</p>
           </div>
 
-          <span className="chart-unit">
-            {analytics.chart.unit}
-          </span>
+          <span className="chart-unit">{analytics.chart.unit}</span>
         </div>
 
         <div className="analytics-bar-chart">
-
           {analytics.chart.data.map((item) => {
             const maxValue = Math.max(
               ...analytics.chart.data.map((d) => Math.abs(d.value)),
-              1
+              1,
             );
 
-            const width =
-              (Math.abs(item.value) / maxValue) * 100;
+            const width = (Math.abs(item.value) / maxValue) * 100;
 
             return (
               <div className="analytics-bar-row" key={item.name}>
                 <div className="analytics-bar-label">
                   <span>{item.name}</span>
-                  <strong>
-                    {item.value.toFixed(2)}%
-                  </strong>
+                  <strong>{item.value.toFixed(2)}%</strong>
                 </div>
 
                 <div className="analytics-bar-track">
@@ -224,22 +197,19 @@ function SubcategoryDetails() {
               </div>
             );
           })}
-
         </div>
 
         <div className="chart-footnote">
           <Info size={15} />
           <span>
-            Year-on-year inflation. Negative values indicate
-            prices below the corresponding period last year.
+            Year-on-year inflation. Negative values indicate prices below the
+            corresponding period last year.
           </span>
         </div>
-
       </section>
 
       {/* Comparison */}
       <section className="panel analytics-comparison">
-
         <div className="analytics-section-heading">
           <div>
             <span className="eyebrow">PERIOD COMPARISON</span>
@@ -251,24 +221,24 @@ function SubcategoryDetails() {
         <div className="comparison-table">
           <div className="comparison-row comparison-head">
             <span>Period</span>
-            <span>Food inflation</span>
+            <span>{analytics.comparisonLabel ?? "Food inflation"}</span>
             <span>Headline CPI</span>
           </div>
 
           {analytics.comparison.map((item) => (
             <div className="comparison-row" key={item.name}>
               <strong>{item.name}</strong>
-              <span>{item.foodInflation.toFixed(2)}%</span>
+              <span>
+                {(item.itemInflation ?? item.foodInflation).toFixed(2)}%
+              </span>
               <span>{item.headlineCpi.toFixed(2)}%</span>
             </div>
           ))}
         </div>
-
       </section>
 
       {/* Insights */}
       <section className="panel insights-panel">
-
         <div className="analytics-section-heading">
           <div>
             <span className="eyebrow">ECONOMIC OBSERVATIONS</span>
@@ -282,7 +252,6 @@ function SubcategoryDetails() {
         </div>
 
         <div className="insights-list">
-
           {analytics.insights.map((insight, index) => (
             <div className="insight-item" key={insight.title}>
               <div className="insight-number">
@@ -293,17 +262,13 @@ function SubcategoryDetails() {
                 <h3>{insight.title}</h3>
                 <p>{insight.description}</p>
               </div>
-
             </div>
           ))}
-
         </div>
-
       </section>
 
       {/* Sources */}
       <section className="panel analytics-source">
-
         <div className="source-icon">
           <Database size={21} />
         </div>
@@ -324,13 +289,11 @@ function SubcategoryDetails() {
             rel="noopener noreferrer"
             className="source-link"
           >
-            View official report
+            View data source
             <ExternalLink size={15} />
           </a>
         </div>
-
       </section>
-
     </div>
   );
 }
